@@ -3582,11 +3582,11 @@ dependencies = [
 [[package]]
 name = "prokrust-connector-proto"
 version = "0.3.0-rc.2"
-source = "git+https://github.com/prokrust-ai/connector-sdk?rev=cbc0854186286ae800463c3e40c8942a89c1a822#cbc0854186286ae800463c3e40c8942a89c1a822"
+source = "git+https://github.com/prokrust-ai/connector-sdk?rev=603a8ba15a58939c3e547036730da0e98aaff34e#603a8ba15a58939c3e547036730da0e98aaff34e"
 dependencies = [
  "hex",
- "prokrust_connector-api_anthropics_buffa",
- "prokrust_connector-api_connectrpc_rust",
+ "prokrust_connector_anthropics_buffa",
+ "prokrust_connector_connectrpc_rust",
  "serde",
  "serde_json",
  "serde_json_canonicalizer",
@@ -3597,7 +3597,7 @@ dependencies = [
 [[package]]
 name = "prokrust-connector-sdk"
 version = "0.4.0-rc.2"
-source = "git+https://github.com/prokrust-ai/connector-sdk?rev=cbc0854186286ae800463c3e40c8942a89c1a822#cbc0854186286ae800463c3e40c8942a89c1a822"
+source = "git+https://github.com/prokrust-ai/connector-sdk?rev=603a8ba15a58939c3e547036730da0e98aaff34e#603a8ba15a58939c3e547036730da0e98aaff34e"
 dependencies = [
  "arrow-array",
  "arrow-cast",
@@ -3643,10 +3643,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "prokrust_connector-api_anthropics_buffa"
-version = "0.9.1-20261212213947-78279f59d05f.1"
+name = "prokrust_connector_anthropics_buffa"
+version = "0.9.1-20261212222051-ba9a101fc8cd.1"
 source = "sparse+https://buf.build/gen/cargo/public/"
-checksum = "05711796a121aa58fb96f00cec2c5f34f585b380578fc7a4cd071aaa2aeb6864"
+checksum = "78dbe4d3c94b284ed3a0c7d0a8876600a84583aa66712de27e026acc00d271c9"
 dependencies = [
  "buffa",
  "buffa-descriptor",
@@ -3655,15 +3655,15 @@ dependencies = [
 ]
 
 [[package]]
-name = "prokrust_connector-api_connectrpc_rust"
-version = "0.9.0-20261212213947-78279f59d05f.3"
+name = "prokrust_connector_connectrpc_rust"
+version = "0.9.0-20261212222051-ba9a101fc8cd.3"
 source = "sparse+https://buf.build/gen/cargo/public/"
-checksum = "63f9fbcb53cede201032816375a8a6ab1c2bd65b982905dfeff417f94a06750f"
+checksum = "f677bac41b5291eb9ace9c3c8aae22dbb979b96f42c09cc421c3ffd2f2a347ae"
 dependencies = [
  "buffa",
  "buffa-types",
  "connectrpc",
- "prokrust_connector-api_anthropics_buffa",
+ "prokrust_connector_anthropics_buffa",
 ]
 
 [[package]]
