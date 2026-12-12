@@ -1,0 +1,12 @@
+**
+!Cargo.toml
+!Cargo.lock
+!rust-toolchain.toml
+!src/
+!src/**
+!descriptor/
+!descriptor/**
+!build-tools/
+!build-tools/finalize-binary.sh
+!LICENSE
+!NOTICE

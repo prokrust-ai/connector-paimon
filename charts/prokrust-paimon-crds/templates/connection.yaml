@@ -1,0 +1,170 @@
+# This schema supplies the public CRD reference. Describe each named spec and status field.
+# Explain when to change a setting or what to check in status. Match release defaults, units,
+# and immutability. Generate the condition reference with the SDK exporter for this provider.
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: paimonconnections.apache.sources.prokrust.ai
+  annotations:
+    helm.sh/resource-policy: keep
+spec:
+  group: apache.sources.prokrust.ai
+  scope: Namespaced
+  names:
+    kind: PaimonConnection
+    plural: paimonconnections
+    singular: paimonconnection
+  versions:
+    - name: v1beta1
+      served: true
+      storage: true
+      subresources:
+        status: {}
+      schema:
+        openAPIV3Schema:
+          description: "Connects a workspace to Apache Paimon tables in a configured warehouse."
+          type: object
+          required: [spec]
+          properties:
+            spec:
+              description: "Choose these settings when you create the connection. To change them, create a new connection in the workspace."
+              type: object
+              x-kubernetes-validations:
+                - rule: self == oldSelf
+                  message: Connection spec is immutable
+              required: ["storage", "credentialsSecretRef"]
+              oneOf: [{"required": ["warehousePath"]}, {"required": ["catalog"]}]
+              properties:
+                placementTemplateRef:
+                  type: object
+                  required: [name]
+                  properties:
+                    name: {type: string, minLength: 1, maxLength: 63, pattern: '^[a-z0-9]([-a-z0-9]*[a-z0-9])?$'}
+                storage:
+                  description: "Sets the storage identity and the outer limit on the objects this connection may read. Use a separate connection for tables outside that location."
+                  type: "object"
+                  properties:
+                    backend:
+                      description: "Selects the storage API and credential format. Use s3 for Amazon S3 or gcs for Google Cloud Storage."
+                      type: "string"
+                      enum: ["s3", "gcs"]
+                    bucket:
+                      description: "Names the bucket that contains the source table objects. Select the actual storage bucket even when a REST catalog supplies the table location."
+                      type: "string"
+                      minLength: 3
+                      maxLength: 63
+                    prefix:
+                      description: "Limits file reads to this key prefix within the bucket. Use a trailing slash for a directory prefix. Use an empty string for the bucket root."
+                      type: "string"
+                      minLength: 0
+                      maxLength: 1024
+                    expectedPrincipal:
+                      description: "Identifies the principal for storage reads. Use the source AWS role ARN for S3 or the Google service account email for GCS."
+                      type: "string"
+                      minLength: 1
+                      maxLength: 2048
+                    region:
+                      description: "Selects the Region for S3 requests. Use the bucket’s AWS Region for S3. Omit this field for GCS."
+                      type: "string"
+                      minLength: 1
+                      maxLength: 64
+                  required: ["backend", "bucket", "prefix", "expectedPrincipal"]
+                credentialsSecretRef:
+                  description: "Selects the source credentials for storage reads. Bearer authentication to a REST catalog also reads its token from this Secret."
+                  type: "object"
+                  properties:
+                    name:
+                      description: "Names the Secret in this workspace. Choose the Secret with credentials for the selected backend and expected source principal."
+                      type: "string"
+                      minLength: 1
+                      maxLength: 253
+                      pattern: "^[a-z0-9][a-z0-9.-]*[a-z0-9]$|^[a-z0-9]$"
+                  required: ["name"]
+                warehousePath:
+                  description: "Locates the filesystem warehouse relative to the storage prefix. An empty path uses that prefix as the warehouse root. Omit this field when selecting tables through a REST catalog."
+                  type: "string"
+                  minLength: 0
+                  maxLength: 1024
+                catalog:
+                  description: "Lets a REST catalog resolve Paimon databases and table names within the storage scope. Use it when the selected table is registered in a REST catalog."
+                  type: "object"
+                  required: ["endpoint", "policyRef", "allowedNamespaces", "auth"]
+                  properties:
+                    endpoint:
+                      description: "Sets the HTTPS base URL of the REST catalog. Use the approved catalog address, including its base path, when a catalog resolves table names."
+                      type: "string"
+                      minLength: 1
+                      maxLength: 2048
+                    policyRef:
+                      description: "Names the installation’s endpoint policy for the REST catalog. Ask the operator which policy permits the selected catalog address."
+                      type: "string"
+                      minLength: 1
+                      maxLength: 128
+                      pattern: "^[A-Za-z0-9_-]+$"
+                    auth:
+                      description: "Selects the authentication method for catalog requests. Use anonymous for a catalog that permits unauthenticated reads. Use bearer when it requires the catalog-token from the source Secret."
+                      type: "string"
+                      enum: ["anonymous", "bearer"]
+                    allowedNamespaces:
+                      description: "Limits which catalog namespaces readers can select. List the permitted namespaces, with each namespace expressed as its sequence of name segments."
+                      type: "array"
+                      minItems: 1
+                      maxItems: 512
+                      items:
+                        type: "array"
+                        minItems: 1
+                        maxItems: 1
+                        items:
+                          type: "string"
+                          minLength: 1
+                          maxLength: 1024
+            status:
+              description: "Reports the configuration and runtime last observed by the provider controller. Read it when a table cannot start a scan."
+              type: object
+              properties:
+                observedGeneration: {description: "The connection generation observed on the last full reconciliation. Compare it with metadata.generation. After a validation failure, also check each condition’s generation.", type: integer, format: int64}
+                configDigest: {description: "Identifies the resolved connection configuration. Compare the digest when checking which source configuration a runtime serves.", type: string}
+                resolvedConfigRefs:
+                  description: "Lists resolved configuration references. These controller versions publish an empty list. Check CredentialsValid for the outcome of credential reference validation."
+                  type: array
+                  items:
+                    type: object
+                    x-kubernetes-preserve-unknown-fields: true
+                rootUIDs:
+                  description: "Records the Kubernetes UIDs of the connection’s NetworkPolicy, Service, and Deployment. The controller uses these identities to verify ownership before changing or deleting resources."
+                  type: object
+                  additionalProperties: {type: string}
+                releasedEpoch: {description: "Admission epoch acknowledged after the controller removes the managed runtime resources. Inspect it when a disabled connection is being released.", type: integer, format: int64}
+                runtime:
+                  description: "Identifies the runtime endpoint and reports admission and readiness. Use it to distinguish a missing runtime from a pool closed to new scans."
+                  type: object
+                  properties:
+                    serviceName: {description: "Kubernetes Service name in the workspace that routes requests to the runtime pods.", type: string}
+                    serviceUID: {description: "UID of the runtime Service observed by the controller. Compare it when checking whether the Service was replaced.", type: string}
+                    deploymentUID: {description: "UID of the runtime Deployment. Compare it with the Deployment in the workspace when checking a rollout.", type: string}
+                    port: {description: "Service port for requests to the connector runtime. Use it with the Service name when checking endpoint routing.", type: integer, minimum: 1, maximum: 65535}
+                    providerId: {description: "Identifier of the provider serving this connection. Use it to confirm the controller selected the expected connector.", type: string}
+                    providerMajor: {description: "Major version of the deployed provider. Admission checks it against the requested release before accepting new scans.", type: integer, minimum: 0}
+                    protocolMajor: {description: "Connector protocol major version spoken by the runtime. Check it when diagnosing an incompatible client.", type: integer, minimum: 1}
+                    readyReplicas: {description: "Count of ready runtime pods with a release label that are not terminating. Check this when RuntimeReady is false.", type: integer, minimum: 0}
+                    releaseVersions:
+                      description: "Distinct release versions found on ready runtime pods. Inspect this list when a rollout still serves multiple versions."
+                      type: array
+                      items: {type: string}
+                    admissionEpoch: {description: "Current control epoch reported by the runtime pool. Compare epochs when investigating stale scan admission during a drain.", type: integer, format: int64}
+                    acceptsNewScans: {description: "Whether new scans may enter the runtime pool. Inspect this flag when pods are ready but new requests are blocked.", type: boolean}
+                conditions:
+                  description: "Controller observations about configuration, credential binding, runtime readiness, and admission. Read the entry for the question you need to answer."
+                  type: array
+                  x-kubernetes-list-type: map
+                  x-kubernetes-list-map-keys: [type]
+                  items:
+                    type: object
+                    required: [type, status, reason, message, lastTransitionTime]
+                    properties:
+                      type: {description: "Names the observation. Use the type to find one condition regardless of list order.", type: string}
+                      status: {description: "Reports the boolean result. The shared controller writes True or False when it completes the check.", type: string, enum: ["True", "False", "Unknown"]}
+                      reason: {description: "Machine-readable explanation for the current state. Use the reason to choose the next check.", type: string}
+                      message: {description: "Additional human-readable detail. The shared controller writes an empty message and supplies its explanation through reason.", type: string}
+                      observedGeneration: {description: "Connection generation evaluated for this condition. Compare it with metadata.generation before acting on the result.", type: integer, format: int64}
+                      lastTransitionTime: {description: "Time when the boolean status last changed. This can stay the same across reconciliations.", type: string, format: date-time}

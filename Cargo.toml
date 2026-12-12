@@ -1,0 +1,38 @@
+[package]
+name = "prokrust-connector-paimon"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.97.1"
+license = "Apache-2.0"
+repository = "https://github.com/prokrust-ai/connector-paimon"
+publish = false
+
+[dependencies]
+rustls = { version = "=0.23.45", default-features = false, features = ["ring", "std", "tls12"] }
+apache-avro = { version = "=0.21.0", default-features = false, features = ["snappy"] }
+arrow = { version = "=58.3.0", default-features = false }
+async-trait = "=0.1.92"
+base64 = "=0.22.1"
+bytes = "=1.12.1"
+connectrpc = "=0.9.1"
+futures = "=0.3.34"
+opendal = { package = "opendal-core", version = "=0.58.2" }
+paimon = { version = "=0.4.0", default-features = false }
+object_store = { version = "=0.13.2", default-features = false }
+parquet = { version = "=58.3.0", default-features = false, features = ["arrow", "async", "snap", "zstd", "flate2-rust_backened"] }
+prokrust-connector-sdk = { version = "=0.4.0-rc.2", git = "https://github.com/prokrust-ai/connector-sdk", rev = "4eea127ea6921edeaf9a026c14e6397d10bdab2a", features = ["controller", "lakehouse"] }
+serde = { version = "=1.0.229", features = ["derive", "rc"] }
+serde_json = "=1.0.151"
+tokio = { version = "=1.53.2", features = ["macros", "rt-multi-thread", "sync"] }
+
+[target.'cfg(all(target_os = "linux", target_env = "musl"))'.dependencies]
+# Paimon's reqwest dependency enables native TLS unconditionally. Build its
+# OpenSSL dependency from the locked source for the static musl image.
+native-tls = { version = "=0.2.18", features = ["vendored"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[dev-dependencies]
+paimon = { version = "=0.4.0", default-features = false, features = ["storage-fs"] }
+tempfile = "=3.27.0"

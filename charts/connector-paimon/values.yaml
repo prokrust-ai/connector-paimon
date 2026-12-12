@@ -1,0 +1,43 @@
+controllerImage: ""
+runtimeImage: ""
+descriptorDigest: ""
+# Controller Pod settings. Runtime placement uses runtimeNodeSelector and runtimeTolerations.
+imagePullSecrets: []
+nodeSelector: {}
+tolerations: []
+runtimeServiceAccountName: prokrust-connector-runtime
+# Workspace namespace to exact Kubernetes usernames managing this ServiceAccount.
+runtimeServiceAccountManagers: {}
+# Explicit workload-identity token audiences; empty denies node token minting.
+# Node callers remain subject to cluster TokenRequest authorization.
+runtimeTokenAudiences: []
+# Namespace-local artifact access, separate from any provider source credentials.
+runtimeArtifactCredentialsSecretName: ""
+runtimeArtifactCredentialsProjectionUsername: ""
+runtimeNodeSelector: {}
+runtimeTolerations: []
+workspaceRbacBindings: []
+replicas: 2
+partitionConcurrency: 4
+controlConcurrency: 2
+maxAttemptSeconds: 900
+cleanupGraceSeconds: 30
+protectRuntimeRoots: true
+additionalTrustedUsers:
+  - system:serviceaccount:cert-manager:cert-manager
+egress:
+  - to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+    ports:
+      - {port: 53, protocol: UDP}
+      - {port: 53, protocol: TCP}
+controllerApiServerEndpoints: []
+catalogEndpointPolicies: {}
+controllerResources:
+  requests: {cpu: 50m, memory: 64Mi}
+  limits: {cpu: 500m, memory: 256Mi}
+runtimeResources:
+  requests: {cpu: 100m, memory: 128Mi}
+  limits: {cpu: "2", memory: 512Mi}
