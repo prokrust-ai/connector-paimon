@@ -1001,6 +1001,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "buffa-descriptor"
+version = "0.9.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2b7dd79a6898e70dac8adae959c8ad2cae51ed96397935c91c996280cedcb55e"
+dependencies = [
+ "buffa",
+ "rustversion",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "buffa-types"
 version = "0.9.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3569,13 +3581,12 @@ dependencies = [
 
 [[package]]
 name = "prokrust-connector-proto"
-version = "0.2.0-rc.1"
-source = "git+https://github.com/prokrust-ai/connector-sdk?rev=4eea127ea6921edeaf9a026c14e6397d10bdab2a#4eea127ea6921edeaf9a026c14e6397d10bdab2a"
+version = "0.3.0-rc.2"
+source = "git+https://github.com/prokrust-ai/connector-sdk?rev=cbc0854186286ae800463c3e40c8942a89c1a822#cbc0854186286ae800463c3e40c8942a89c1a822"
 dependencies = [
- "buffa",
- "buffa-types",
- "connectrpc",
  "hex",
+ "prokrust_connector-api_anthropics_buffa",
+ "prokrust_connector-api_connectrpc_rust",
  "serde",
  "serde_json",
  "serde_json_canonicalizer",
@@ -3586,7 +3597,7 @@ dependencies = [
 [[package]]
 name = "prokrust-connector-sdk"
 version = "0.4.0-rc.2"
-source = "git+https://github.com/prokrust-ai/connector-sdk?rev=4eea127ea6921edeaf9a026c14e6397d10bdab2a#4eea127ea6921edeaf9a026c14e6397d10bdab2a"
+source = "git+https://github.com/prokrust-ai/connector-sdk?rev=cbc0854186286ae800463c3e40c8942a89c1a822#cbc0854186286ae800463c3e40c8942a89c1a822"
 dependencies = [
  "arrow-array",
  "arrow-cast",
@@ -3597,7 +3608,6 @@ dependencies = [
  "aws-sdk-sts",
  "axum",
  "base64 0.22.1",
- "buffa",
  "buffa-types",
  "bytes",
  "connectrpc",
@@ -3627,10 +3637,33 @@ dependencies = [
  "tokio",
  "tokio-rustls",
  "tokio-util",
- "tower",
  "uuid",
  "x509-parser",
  "zstd",
+]
+
+[[package]]
+name = "prokrust_connector-api_anthropics_buffa"
+version = "0.9.1-20261212213947-78279f59d05f.1"
+source = "sparse+https://buf.build/gen/cargo/public/"
+checksum = "05711796a121aa58fb96f00cec2c5f34f585b380578fc7a4cd071aaa2aeb6864"
+dependencies = [
+ "buffa",
+ "buffa-descriptor",
+ "buffa-types",
+ "serde",
+]
+
+[[package]]
+name = "prokrust_connector-api_connectrpc_rust"
+version = "0.9.0-20261212213947-78279f59d05f.3"
+source = "sparse+https://buf.build/gen/cargo/public/"
+checksum = "63f9fbcb53cede201032816375a8a6ab1c2bd65b982905dfeff417f94a06750f"
+dependencies = [
+ "buffa",
+ "buffa-types",
+ "connectrpc",
+ "prokrust_connector-api_anthropics_buffa",
 ]
 
 [[package]]
