@@ -182,7 +182,7 @@
   "sdk": {
     "catalogSha256": "27f090b868fd1f7f34de9a04f82460727888aa6aa747f2afad29252d55991b00",
     "repository": "https://github.com/prokrust-ai/connector-sdk",
-    "revision": "4eea127ea6921edeaf9a026c14e6397d10bdab2a",
+    "revision": "cbc0854186286ae800463c3e40c8942a89c1a822",
     "version": "0.4.0-rc.2"
   }
 }
