@@ -26,17 +26,20 @@ jobs:
           predicate-quantifier: some-with-excludes
           filters: |
             rust:
-              - '!{src,tests,benches,examples,build-tools,.cargo,descriptor,scripts}/**/*.md'
-              - '{src,tests,benches,examples,vendor,build-tools,.cargo}/**'
-              - '{build.rs,Dockerfile*,Cargo.toml,Cargo.lock,rust-toolchain.toml}'
-              - 'descriptor/**'
-              - 'scripts/**'
+              - '!**/*.md'
+              - '{src,tests,benches,examples,.cargo,descriptor}/**'
+              - '{build.rs,Cargo.toml,Cargo.lock,rust-toolchain.toml}'
+              - 'scripts/check.sh'
+            admission:
+              - 'charts/connector-*/{Chart.yaml,values.yaml,values.schema.json}'
+              - 'charts/connector-*/templates/{protection.yaml,_helpers.tpl}'
+              - 'scripts/{check.sh,package-descriptor.py}'
             chart:
               - '!**/*.md'
               - 'charts/connector-*/**'
               - 'descriptor/**'
               - 'Cargo.toml'
-              - 'scripts/**'
+              - 'scripts/{check.sh,package-descriptor.py}'
             crds:
               - '!**/*.md'
               - 'charts/prokrust-*-crds/**'
@@ -47,7 +50,7 @@ jobs:
               - 'charts/connector-*/files/reference/**'
               - '{Cargo.toml,Cargo.lock,rust-toolchain.toml}'
               - '.cargo/**'
-              - 'scripts/**'
+              - 'scripts/{check.sh,package-descriptor.py}'
       - uses: actions/checkout@v7.0.1
         if: steps.paths.outputs.changes != '[]'
         with:
@@ -57,7 +60,7 @@ jobs:
         with:
           version: v3.19.0
       - name: Install the pinned Rust toolchain
-        if: steps.paths.outputs.rust == 'true' || steps.paths.outputs.reference == 'true'
+        if: steps.paths.outputs.rust == 'true' || steps.paths.outputs.reference == 'true' || steps.paths.outputs.admission == 'true'
         run: rustup show active-toolchain
       - name: Check affected components
         if: steps.paths.outputs.changes != '[]'
