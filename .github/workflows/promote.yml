@@ -1,0 +1,15 @@
+name: Promote
+on:
+  push:
+    branches: [pre-release, release]
+
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+  id-token: write
+
+jobs:
+  promote:
+    if: ${{ github.ref_protected && !github.event.created && !github.event.deleted && !github.event.forced }}
+    uses: prokrust-ai/connector-releases/.github/workflows/promote.yml@v1.0.0
