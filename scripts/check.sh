@@ -3,14 +3,16 @@ set -eu
 cd "$(dirname "$0")/.."
 
 # With no arguments, run the complete local suite.
-if [ "$#" -eq 0 ]; then set -- rust crds chart reference; fi
-rust=false crds=false chart=false reference=false
+if [ "$#" -eq 0 ]; then set -- rust crds chart reference admission; fi
+rust=false crds=false chart=false reference=false admission=false
 for check do
     case "$check" in
+        syntax) sh -n scripts/check.sh ;;
         rust) rust=true ;;
         crds) crds=true ;;
         chart) chart=true ;;
         reference) reference=true ;;
+        admission) admission=true ;;
         *) echo "Unknown check: $check" >&2; exit 2 ;;
     esac
 done
@@ -22,12 +24,15 @@ if "$rust"; then
 fi
 if "$crds"; then
     helm lint charts/prokrust-paimon-crds --strict
-    helm template connector-paimon-crds charts/prokrust-paimon-crds --namespace connector-check > /dev/null
+    if ! "$reference"; then
+        helm template connector-paimon-crds charts/prokrust-paimon-crds --namespace connector-check > /dev/null
+    fi
 fi
-if ! "$chart" && ! "$reference"; then exit 0; fi
+if ! "$chart" && ! "$reference" && ! "$admission"; then exit 0; fi
 
 set --
 if "$reference"; then set -- --check-reference; fi
+if "$admission"; then set -- "$@" --check-admission; fi
 output=$(mktemp -d)
 trap 'rm -rf "$output"' 0
 release=1.0.0-rc.1
@@ -60,5 +65,9 @@ if helm template connector-paimon "$output/connector-paimon-$release.tgz" \
     echo 'expected a list of exact manager usernames per workspace' >&2
     exit 1
 fi
+grep -Fq "at '/runtimeServiceAccountManagers/workspace': got string, want array" "$output/account-manager-invalid.log" || {
+    cat "$output/account-manager-invalid.log" >&2
+    exit 1
+}
 cmp descriptor/connection-v1.json charts/connector-paimon/files/registry/connection-v1.json
 cmp descriptor/selector-v1.json charts/connector-paimon/files/registry/selector-v1.json
