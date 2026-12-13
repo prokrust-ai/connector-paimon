@@ -114,7 +114,7 @@ if args.check_reference or args.check_admission:
         if args.check_admission:
             (scratch / f"connector-{provider}").symlink_to(root, target_is_directory=True)
             env = os.environ | {"PROKRUST_CONNECTOR_PROVIDER": provider, "PROKRUST_CONNECTOR_CHARTS_ROOT": str(scratch)}
-            subprocess.run(["go", "test", "-mod=readonly", "-count=1", "-run", "^Test(Rendered|OwnNode)", "./..."],
+            subprocess.run(["go", "test", "-mod=readonly", "-count=1", "./..."],
                            cwd=sdk / "conformance/admission", env=env, check=True, stdout=sys.stderr)
 
 path = args.output / "descriptor.json"
