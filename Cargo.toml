@@ -20,8 +20,8 @@ opendal = { package = "opendal-core", version = "=0.58.2" }
 paimon = { version = "=0.4.0", default-features = false }
 object_store = { version = "=0.13.2", default-features = false }
 parquet = { version = "=58.3.0", default-features = false, features = ["arrow", "async", "snap", "zstd", "flate2-rust_backened"] }
-prokrust-connector-sdk = { version = "=0.4.0-rc.2", git = "https://github.com/prokrust-ai/connector-sdk", rev = "f9291687d36207b7028d90eb6054d93918d37051", features = ["controller", "lakehouse"] }
-serde = { version = "=1.0.229", features = ["derive", "rc"] }
+prokrust-connector-sdk = { version = "=0.4.1", git = "https://github.com/prokrust-ai/connector-sdk", rev = "55d297d8df25c32a7680653edf5ddcee35acf21b", features = ["controller", "lakehouse"] }
+serde = { version = "1", features = ["derive", "rc"] }
 serde_json = "=1.0.151"
 tokio = { version = "=1.53.2", features = ["macros", "rt-multi-thread", "sync"] }
 
