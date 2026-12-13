@@ -25,9 +25,8 @@ COPY build-tools /opt/prokrust-build
 COPY Cargo.toml Cargo.lock rust-toolchain.toml ./
 COPY src src
 COPY descriptor descriptor
-ARG PROKRUST_SOURCE_DATE_EPOCH=0
 ARG PROKRUST_BUILD_VERSION=1.0.0-dev
-ENV SOURCE_DATE_EPOCH=${PROKRUST_SOURCE_DATE_EPOCH} PROKRUST_BUILD_VERSION=${PROKRUST_BUILD_VERSION}
+ENV PROKRUST_BUILD_VERSION=${PROKRUST_BUILD_VERSION}
 RUN test -n "$PROKRUST_BUILD_VERSION" && \
     cargo build --locked --release --bin prokrust-connector-paimon && \
     sh /opt/prokrust-build/finalize-binary.sh \
