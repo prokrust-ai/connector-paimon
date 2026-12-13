@@ -1,0 +1,15 @@
+name: Publish
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+  actions: read
+  pull-requests: read
+  id-token: write
+
+jobs:
+  publish:
+    if: ${{ github.ref_protected && github.event.created && !github.event.deleted && !github.event.forced }}
+    uses: prokrust-ai/connector-releases/.github/workflows/publish.yml@v1.0.0
