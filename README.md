@@ -90,9 +90,14 @@ To cut a release candidate, merge `main` into `pre-release` through a pull
 request using a merge commit. For a stable release, merge `main` into
 `release` the same way. [Promotion](.github/workflows/promote.yml) tags
 the tested `main` commit. [Publication](.github/workflows/publish.yml) uses
-one tag for the GitHub Release, the runtime image, the descriptor and the
-[controller chart](charts/connector-paimon/README.md). The signed chart is available
-at `oci://ar.prokrust.io/charts/connector-paimon`.
+one version for the GitHub release, runtime image, descriptor and both signed
+Helm charts.
+
+- Install the [controller](charts/connector-paimon/README.md) from `oci://ar.prokrust.io/charts/connector-paimon`.
+- The shared `prokrust-crds` chart uses `oci://ar.prokrust.io/charts/prokrust-paimon-crds`
+  as an optional dependency. Set `features.connectors.paimon=true` there.
+  Keep a single owner for the CRD in each cluster.
+
 Use a verified release for installation. Local builds are for development.
 
 ## License

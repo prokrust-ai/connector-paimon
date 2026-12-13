@@ -7,6 +7,7 @@ metadata:
   name: paimonconnections.apache.sources.prokrust.ai
   annotations:
     helm.sh/resource-policy: keep
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
 spec:
   group: apache.sources.prokrust.ai
   scope: Namespaced
