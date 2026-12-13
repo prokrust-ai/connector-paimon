@@ -79,9 +79,15 @@ For SDK updates, change every SDK revision in `Cargo.toml` and update
 `python3 scripts/export-status-reference.py --provider /path/to/connector-paimon`.
 Review the generated condition catalog and rerun this repository's checks.
 
-The [controller chart](charts/connector-paimon/README.md) uses the same
-release version as the runtime image and descriptor. Official releases
-publish the chart at `oci://ar.prokrust.io/charts/connector-paimon`.
+## Releases
+
+To cut a release candidate, merge `main` into `pre-release` through a pull
+request using a merge commit. For a stable release, merge `main` into
+`release` the same way. [Promotion](.github/workflows/promote.yml) tags
+the tested `main` commit. [Publication](.github/workflows/publish.yml) uses
+one tag for the GitHub Release, the runtime image, the descriptor and the
+[controller chart](charts/connector-paimon/README.md). The signed chart is available
+at `oci://ar.prokrust.io/charts/connector-paimon`.
 Use a verified release for installation. Local builds are for development.
 
 ## License
