@@ -25,33 +25,33 @@ jobs:
         with:
           predicate-quantifier: some-with-excludes
           filters: |
+            syntax:
+              - 'scripts/check.sh'
             rust:
               - '!**/*.md'
               - '{src,tests,benches,examples,.cargo,descriptor}/**'
               - '{build.rs,Cargo.toml,Cargo.lock,rust-toolchain.toml}'
-              - 'scripts/check.sh'
             admission:
               - 'Cargo.toml'
               - 'charts/connector-*/{Chart.yaml,values.yaml,values.schema.json}'
               - 'charts/connector-*/templates/{protection.yaml,_helpers.tpl}'
-              - 'scripts/{check.sh,package-descriptor.py}'
+              - 'scripts/package-descriptor.py'
             chart:
               - '!**/*.md'
               - 'charts/connector-*/**'
               - 'descriptor/**'
               - 'Cargo.toml'
-              - 'scripts/{check.sh,package-descriptor.py}'
+              - 'scripts/package-descriptor.py'
             crds:
               - '!**/*.md'
               - 'charts/prokrust-*-crds/**'
-              - 'scripts/check.sh'
             reference:
               - '!**/*.md'
               - 'charts/prokrust-*-crds/**'
               - 'charts/connector-*/files/reference/**'
               - '{Cargo.toml,Cargo.lock,rust-toolchain.toml}'
               - '.cargo/**'
-              - 'scripts/{check.sh,package-descriptor.py}'
+              - 'scripts/package-descriptor.py'
       - uses: actions/checkout@v7.0.1
         if: steps.paths.outputs.changes != '[]'
         with:

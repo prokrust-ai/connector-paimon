@@ -7,6 +7,7 @@ if [ "$#" -eq 0 ]; then set -- rust crds chart reference admission; fi
 rust=false crds=false chart=false reference=false admission=false
 for check do
     case "$check" in
+        syntax) sh -n scripts/check.sh ;;
         rust) rust=true ;;
         crds) crds=true ;;
         chart) chart=true ;;
