@@ -55,7 +55,7 @@ Linux musl builds enable vendored native TLS because Paimon 0.4.0 enables reqwes
 ## Build and check
 
 Use Rustup with the toolchain in `rust-toolchain.toml`, Git, CMake, a C/C++
-toolchain, Perl, Python 3.12 or later, and Helm 3.19. The tests use local fixtures.
+toolchain, Perl, Python 3.12 or later, Go 1.23 or later, and Helm 3.19. The tests use local fixtures.
 Cargo fetches the [connector SDK](https://github.com/prokrust-ai/connector-sdk)
 and protocol at the exact public revision in `Cargo.lock`.
 
@@ -67,6 +67,11 @@ docker build --target runtime --build-arg PROKRUST_BUILD_VERSION=1.0.0-dev -t co
 The check runs formatting, Clippy, locked tests and chart renders. The Docker
 image runs the connector runtime by default. Pass `controller` for controller
 mode. Running either mode requires the corresponding installation resources.
+
+Use `sh scripts/check.sh admission` to exercise the rendered policies against
+the Go tests from the locked SDK. Reference checks compare the rendered CRD,
+descriptor and committed SDK catalog without recompiling the controller.
+CI leaves Dockerfile and binary finalizer validation to the release build.
 
 ## Contribute
 
@@ -85,9 +90,14 @@ To cut a release candidate, merge `main` into `pre-release` through a pull
 request using a merge commit. For a stable release, merge `main` into
 `release` the same way. [Promotion](.github/workflows/promote.yml) tags
 the tested `main` commit. [Publication](.github/workflows/publish.yml) uses
-one tag for the GitHub Release, the runtime image, the descriptor and the
-[controller chart](charts/connector-paimon/README.md). The signed chart is available
-at `oci://ar.prokrust.io/charts/connector-paimon`.
+one version for the GitHub release, runtime image, descriptor and both signed
+Helm charts.
+
+- Install the [controller](charts/connector-paimon/README.md) from `oci://ar.prokrust.io/charts/connector-paimon`.
+- The shared `prokrust-crds` chart uses `oci://ar.prokrust.io/charts/prokrust-paimon-crds`
+  as an optional dependency. Set `features.connectors.paimon=true` there.
+  Keep a single owner for the CRD in each cluster.
+
 Use a verified release for installation. Local builds are for development.
 
 ## License
