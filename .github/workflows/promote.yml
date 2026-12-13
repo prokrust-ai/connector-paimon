@@ -11,4 +11,4 @@ permissions:
 jobs:
   promote:
     if: ${{ github.ref_protected && !github.event.created && !github.event.deleted && !github.event.forced }}
-    uses: prokrust-ai/connector-releases/.github/workflows/promote.yml@v1.0.2
+    uses: prokrust-ai/connector-releases/.github/workflows/promote.yml@v1.0.4
