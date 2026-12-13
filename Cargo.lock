@@ -3582,7 +3582,7 @@ dependencies = [
 [[package]]
 name = "prokrust-connector-proto"
 version = "0.3.0-rc.2"
-source = "git+https://github.com/prokrust-ai/connector-sdk?rev=603a8ba15a58939c3e547036730da0e98aaff34e#603a8ba15a58939c3e547036730da0e98aaff34e"
+source = "git+https://github.com/prokrust-ai/connector-sdk?rev=f9291687d36207b7028d90eb6054d93918d37051#f9291687d36207b7028d90eb6054d93918d37051"
 dependencies = [
  "hex",
  "prokrust_connector_anthropics_buffa",
@@ -3597,7 +3597,7 @@ dependencies = [
 [[package]]
 name = "prokrust-connector-sdk"
 version = "0.4.0-rc.2"
-source = "git+https://github.com/prokrust-ai/connector-sdk?rev=603a8ba15a58939c3e547036730da0e98aaff34e#603a8ba15a58939c3e547036730da0e98aaff34e"
+source = "git+https://github.com/prokrust-ai/connector-sdk?rev=f9291687d36207b7028d90eb6054d93918d37051#f9291687d36207b7028d90eb6054d93918d37051"
 dependencies = [
  "arrow-array",
  "arrow-cast",
