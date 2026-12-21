@@ -93,6 +93,11 @@ the tested `main` commit. [Publication](.github/workflows/publish.yml) uses
 one version for the GitHub release, runtime image, descriptor and both signed
 Helm charts.
 
+Starting with 1.7.1, stable Paimon releases use the public image repository
+`ar.prokrust.io/connectors/connector-paimon`. The controller chart pins the
+image digest from the release's `release.json` for both controller and runtime.
+For older releases, use the repository and digest recorded in that release.
+
 - Install the [controller](charts/connector-paimon/README.md) from `oci://ar.prokrust.io/charts/connector-paimon`.
 - The shared `prokrust-crds` chart uses `oci://ar.prokrust.io/charts/prokrust-paimon-crds`
   as an optional dependency. Set `features.connectors.paimon=true` there.
