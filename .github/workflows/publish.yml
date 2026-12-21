@@ -12,4 +12,4 @@ permissions:
 jobs:
   publish:
     if: ${{ github.ref_protected && github.event.created && !github.event.deleted && !github.event.forced }}
-    uses: prokrust-ai/github-workflows/.github/workflows/publish.yml@v1.1.0
+    uses: prokrust-ai/github-workflows/.github/workflows/publish.yml@v1.6.0
