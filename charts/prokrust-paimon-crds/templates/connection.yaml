@@ -37,10 +37,20 @@ spec:
               oneOf: [{"required": ["warehousePath"]}, {"required": ["catalog"]}]
               properties:
                 placementTemplateRef:
+                  description: >-
+                    Select a placement template when the connector runtime needs a specific node pool.
+                    Omit this field to use the workspace default for this role, if configured.
                   type: object
                   required: [name]
                   properties:
-                    name: {type: string, minLength: 1, maxLength: 63, pattern: '^[a-z0-9]([-a-z0-9]*[a-z0-9])?$'}
+                    name:
+                      description: >-
+                        Use a name from spec.execution.placementTemplates in the workspace ProkrustPolicy.
+                        The template's allowedRoles must include connectorRuntime.
+                      type: string
+                      minLength: 1
+                      maxLength: 63
+                      pattern: '^[a-z0-9]([-a-z0-9]*[a-z0-9])?$'
                 storage:
                   description: "Sets the storage identity and the outer limit on the objects this connection may read. Use a separate connection for tables outside that location."
                   type: "object"
